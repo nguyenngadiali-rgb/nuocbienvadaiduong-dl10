@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHIẾU HỌC TẬP: NƯỚC BIỂN VÀ ĐẠI DƯƠNG - ĐỊA LÍ 10</title>
+    <style>
+        /* ==========================================================
+           1. CÀI ĐẶT MÀU SẮC VÀ FONT CHỮ CƠ BẢN
+           ========================================================== */
+        :root {
+            --vang: #F4C542;
+            --xanh-dam: #0D3B66;
+            --hong-dam: #C2185B;
+            --trang: #FFFFFF;
+            --xam-nhat: #f4f6f9;
+            --xam-chu: #333333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--xam-nhat);
+            color: var(--xam-chu);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        /* ==========================================================
+           2. HEADER & THANH TIẾN TRÌNH
+           ========================================================== */
+        header {
+            background-color: var(--xanh-dam);
+            color: var(--vang);
+            text-align: center;
+            padding: 25px 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 { font-size: 24px; text-transform: uppercase; margin-bottom: 5px;}
+        header p { font-size: 16px; color: var(--trang); }
+
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background-color: #ddd;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--vang);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        /* ==========================================================
+           3. BỐ CỤC CHÍNH (CONTAINER) & CARD
+           ========================================================== */
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        .card {
+            background-color: var(--trang);
+            border: 2px solid var(--vang);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            background-color: var(--hong-dam);
+            color: var(--trang);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            margin-top: -40px;
+            box-shadow: 0 3px 6px rgba(194, 24, 91, 0.3);
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        /* ==========================================================
+           3.1 STYLES CHO THÔNG TIN HỌC SINH
+           ========================================================== */
+        .student-info {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .info-group {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .info-group label {
+            font-weight: bold;
+            color: var(--xanh-dam);
+        }
+
+        .info-group input {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .info-group input:focus {
+            border-color: var(--xanh-dam);
+        }
+
+        /* ==========================================================
+           4. STYLES CHO TỪNG PHẦN HỌC TẬP
+           ========================================================== */
+        /* Phần 1: Kéo thả (hoặc Click chọn) */
+        .drag-pool {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: var(--xam-nhat);
+            border-radius: 10px;
+            min-height: 60px;
+        }
+
+        .drag-item {
+            background-color: var(--vang);
+            color: var(--xanh-dam);
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            user-select: none;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+            font-size: 0.95rem;
+        }
+
+        .drag-item.selected {
+            border: 2px solid var(--xanh-dam);
+            transform: scale(1.05);
+            background-color: var(--hong-dam);
+            color: var(--trang);
+        }
+
+        .drop-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 15px;
+        }
+
+        .drop-label {
+            flex: 1;
+            font-weight: bold;
+            color: var(--xanh-dam);
+        }
+
+        .drop-zone {
+            flex: 2;
+            min-height: 45px;
+            border: 2px dashed var(--vang);
+            border-radius: 8px;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            background-color: #fafafa;
+            transition: background-color 0.2s;
+            cursor: pointer;
+        }
+
+        .drop-zone.hovered {
+            background-color: #ffe082;
+        }
+
+        /* Phần 2: Nối (Dùng Select cho thân thiện mobile) */
+        .match-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 10px;
+        }
+        
+        .match-row select {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+            outline: none;
+        }
+        .match-row select:focus { border-color: var(--xanh-dam); }
+
+        /* Phần 3 & 4: Trắc nghiệm & Đúng Sai */
+        .radio-group {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #eee;
+        }
+        .radio-group:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .radio-option {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+            padding: 8px 10px;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+        .radio-option:hover { background-color: var(--xam-nhat); }
+        .radio-option input { margin-right: 10px; transform: scale(1.2); cursor: pointer; }
+
+        .true-false-options {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Phần 5: Tình huống */
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            resize: vertical;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        textarea:focus { border-color: var(--xanh-dam); }
+
+        /* ==========================================================
+           5. NÚT BẤM VÀ KẾT QUẢ
+           ========================================================== */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .btn-submit {
+            background-color: var(--vang);
+            color: var(--xanh-dam);
+            box-shadow: 0 4px 6px rgba(244, 197, 66, 0.4);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--hong-dam);
+            color: var(--trang);
+            box-shadow: 0 4px 10px rgba(194, 24, 91, 0.4);
+            transform: scale(1.05);
+        }
+
+        .btn-reset {
+            background-color: #e0e0e0;
+            color: var(--xam-chu);
+        }
+
+        .btn-reset:hover {
+            background-color: var(--xanh-dam);
+            color: var(--trang);
+        }
+
+        /* Vùng hiển thị kết quả */
+        .result-box {
+            text-align: center;
+            margin-top: 30px;
+            padding: 30px;
+            border-radius: 15px;
+            background-color: var(--trang);
+            border: 3px solid var(--xanh-dam);
+            display: none; /* Ẩn mặc định */
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .score-display {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--hong-dam);
+            margin: 10px 0;
+        }
+
+        .feedback-text {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--xanh-dam);
+        }
+
+        /* ==========================================================
+           6. CLASS TRẠNG THÁI (ĐÚNG / SAI) DO JS ĐIỀU KHIỂN
+           ========================================================== */
+        .text-correct { color: var(--xanh-dam) !important; font-weight: bold; }
+        .text-wrong { color: var(--hong-dam) !important; font-weight: bold; text-decoration: line-through;}
+        
+        .answer-feedback {
+            display: block;
+            margin-top: 5px;
+            font-size: 0.95rem;
+            color: var(--xanh-dam);
+            font-weight: 600;
+            background: #e3f2fd;
+            padding: 8px 12px;
+            border-radius: 5px;
+            border-left: 4px solid var(--xanh-dam);
+        }
+
+        /* ==========================================================
+           7. HIỆU ỨNG PHÁO HOA (CONFETTI)
+           ========================================================== */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Responsive cho Mobile */
+        @media (max-width: 600px) {
+            .match-row { flex-direction: column; align-items: flex-start; }
+            .match-row select { width: 100%; }
+            .action-buttons { flex-direction: column; }
+            button { width: 100%; }
+            .drop-row { flex-direction: column; align-items: stretch; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HIỆU ỨNG PHÁO HOA MÀN HÌNH -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <header>
+        <h1>PHIẾU HỌC TẬP: NƯỚC BIỂN VÀ ĐẠI DƯƠNG - ĐỊA LÍ 10</h1>
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- ==============================================
+             THÔNG TIN HỌC SINH
+             ============================================== -->
+        <div class="card student-info">
+            <div class="info-group">
+                <label for="studentName">Họ và tên học sinh:</label>
+                <input type="text" id="studentName" placeholder="Nhập họ và tên...">
+            </div>
+            <div class="info-group">
+                <label for="studentClass">Lớp:</label>
+                <input type="text" id="studentClass" placeholder="Nhập lớp...">
+            </div>
+        </div>
+
+        <!-- ==============================================
+             PHẦN 1: KÉO THẢ (HOẶC CLICK CHỌN)
+             ============================================== -->
+        <div class="card">
+            <div class="section-title">PHẦN 1 – GHÉP ĐÚNG (2 điểm)</div>
+            <p class="question-text">Hãy <b>kéo thả</b> hoặc <b>bấm chọn</b> mô tả ở khung màu vàng và điền vào thuật ngữ tương ứng bên dưới.</p>
+            
+            <!-- Các mảnh ghép -->
+            <div class="drag-pool" id="dragPool">
+                <div class="drag-item" data-id="A">A. Sự dao động mực nước biển trong ngày do lực hút Mặt Trăng, Mặt Trời.</div>
+                <div class="drag-item" data-id="B">B. Chuyển động thành dòng trên bề mặt đại dương.</div>
+                <div class="drag-item" data-id="C">C. Lượng muối hòa tan trong nước biển.</div>
+                <div class="drag-item" data-id="D">D. Sự dao động tại chỗ của nước biển theo chiều thẳng đứng.</div>
+            </div>
+
+            <!-- Vùng thả -->
+            <div class="drop-row">
+                <div class="drop-label">1. Độ muối</div>
+                <div class="drop-zone" data-target="C" id="zone1"></div>
+            </div>
+            <div class="drop-row">
+                <div class="drop-label">2. Sóng biển</div>
+                <div class="drop-zone" data-target="D" id="zone2"></div>
+            </div>
+            <div class="drop-row">
+                <div class="drop-label">3. Thủy triều</div>
+                <div class="drop-zone" data-target="A" id="zone3"></div>
+            </div>
+            <div class="drop-row">
+                <div class="drop-label">4. Dòng biển</div>
+                <div class="drop-zone" data-target="B" id="zone4"></div>
+            </div>
+            <div id="fb-p1"></div> <!-- Chứa đáp án khi sai -->
+        </div>
+
+        <!-- ==============================================
+             PHẦN 2: NỐI (CHỌN DROPDOWN)
+             ============================================== -->
+        <div class="card">
+            <div class="section-title">PHẦN 2 – NỐI MỨC ĐỘ MUỐI (2 điểm)</div>
+            <p class="question-text">Chọn độ muối tương ứng với từng khu vực địa lí.</p>
+
+            <div class="match-row" data-ans="36.8">
+                <div class="drop-label">Vùng chí tuyến</div>
+                <select class="p2-select">
+                    <option value="">-- Chọn đáp án --</option>
+                    <option value="34">34‰</option>
+                    <option value="34.5">34,5‰</option>
+                    <option value="36.8">36,8‰ (Cao nhất)</option>
+                    <option value="cao_hon">Cao hơn vùng ven bờ</option>
+                </select>
+            </div>
+            <div class="match-row" data-ans="34.5">
+                <div class="drop-label">Vùng xích đạo</div>
+                <select class="p2-select">
+                    <option value="">-- Chọn đáp án --</option>
+                    <option value="34">34‰</option>
+                    <option value="34.5">34,5‰</option>
+                    <option value="36.8">36,8‰ (Cao nhất)</option>
+                    <option value="cao_hon">Cao hơn vùng ven bờ</option>
+                </select>
+            </div>
+            <div class="match-row" data-ans="34">
+                <div class="drop-label">Vùng cực</div>
+                <select class="p2-select">
+                    <option value="">-- Chọn đáp án --</option>
+                    <option value="34">34‰</option>
+                    <option value="34.5">34,5‰</option>
+                    <option value="36.8">36,8‰ (Cao nhất)</option>
+                    <option value="cao_hon">Cao hơn vùng ven bờ</option>
+                </select>
+            </div>
+            <div class="match-row" data-ans="cao_hon">
+                <div class="drop-label">Đại dương xa bờ</div>
+                <select class="p2-select">
+                    <option value="">-- Chọn đáp án --</option>
+                    <option value="34">34‰</option>
+                    <option value="34.5">34,5‰</option>
+                    <option value="36.8">36,8‰ (Cao nhất)</option>
+                    <option value="cao_hon">Cao hơn vùng ven bờ</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- ==============================================
+             PHẦN 3: TRẮC NGHIỆM
+             ============================================== -->
+        <div class="card" id="part3">
+            <div class="section-title">PHẦN 3 – TRẮC NGHIỆM (2 điểm)</div>
+            
+            <div class="radio-group" data-ans="B">
+                <p class="question-text">Câu 1: Nguyên nhân chủ yếu sinh ra sóng biển là gì?</p>
+                <label class="radio-option"><input type="radio" name="q1" value="A"> A. Động đất, núi lửa dưới đáy biển.</label>
+                <label class="radio-option"><input type="radio" name="q1" value="B"> B. Gió thổi trên mặt biển.</label>
+                <label class="radio-option"><input type="radio" name="q1" value="C"> C. Lực hấp dẫn của Mặt Trăng.</label>
+                <label class="radio-option"><input type="radio" name="q1" value="D"> D. Sự chênh lệch nhiệt độ nước biển.</label>
+                <div class="fb"></div>
+            </div>
+
+            <div class="radio-group" data-ans="C">
+                <p class="question-text">Câu 2: Nhiệt độ trung bình bề mặt đại dương thế giới là bao nhiêu?</p>
+                <label class="radio-option"><input type="radio" name="q2" value="A"> A. Khoảng 15°C.</label>
+                <label class="radio-option"><input type="radio" name="q2" value="B"> B. Khoảng 16,3°C.</label>
+                <label class="radio-option"><input type="radio" name="q2" value="C"> C. Khoảng 17,3°C.</label>
+                <label class="radio-option"><input type="radio" name="q2" value="D"> D. Khoảng 18,5°C.</label>
+                <div class="fb"></div>
+            </div>
+
+            <div class="radio-group" data-ans="B">
+                <p class="question-text">Câu 3: Thủy triều đạt mức lớn nhất (triều cường) khi nào?</p>
+                <label class="radio-option"><input type="radio" name="q3" value="A"> A. Mặt Trăng, Trái Đất tạo thành góc vuông.</label>
+                <label class="radio-option"><input type="radio" name="q3" value="B"> B. Mặt Trăng, Trái Đất, Mặt Trời thẳng hàng.</label>
+                <label class="radio-option"><input type="radio" name="q3" value="C"> C. Trái Đất ở xa Mặt Trời nhất.</label>
+                <label class="radio-option"><input type="radio" name="q3" value="D"> D. Vào những ngày trăng khuyết.</label>
+                <div class="fb"></div>
+            </div>
+
+            <div class="radio-group" data-ans="B">
+                <p class="question-text">Câu 4: Từ mặt nước xuống độ sâu khoảng 300m, nhiệt độ nước biển thay đổi thế nào?</p>
+                <label class="radio-option"><input type="radio" name="q4" value="A"> A. Tăng mạnh.</label>
+                <label class="radio-option"><input type="radio" name="q4" value="B"> B. Giảm mạnh.</label>
+                <label class="radio-option"><input type="radio" name="q4" value="C"> C. Không thay đổi.</label>
+                <label class="radio-option"><input type="radio" name="q4" value="D"> D. Giảm sau đó tăng.</label>
+                <div class="fb"></div>
+            </div>
+        </div>
+
+        <!-- ==============================================
+             PHẦN 4: ĐÚNG / SAI
+             ============================================== -->
+        <div class="card" id="part4">
+            <div class="section-title">PHẦN 4 – ĐÚNG / SAI (2 điểm)</div>
+            <p class="question-text">Chọn Đúng hoặc Sai cho các nhận định sau:</p>
+
+            <div class="radio-group" data-ans="S">
+                <p>1. Sóng biển là hình thức dao động của nước biển theo chiều ngang.</p>
+                <div class="true-false-options">
+                    <label class="radio-option"><input type="radio" name="tf1" value="D"> Đúng</label>
+                    <label class="radio-option"><input type="radio" name="tf1" value="S"> Sai</label>
+                </div>
+                <div class="fb"></div>
+            </div>
+
+            <div class="radio-group" data-ans="D">
+                <p>2. Độ muối trung bình của nước biển và đại dương khoảng 35‰.</p>
+                <div class="true-false-options">
+                    <label class="radio-option"><input type="radio" name="tf2" value="D"> Đúng</label>
+                    <label class="radio-option"><input type="radio" name="tf2" value="S"> Sai</label>
+                </div>
+                <div class="fb"></div>
+            </div>
+
+            <div class="radio-group" data-ans="D">
+                <p>3. Thủy triều nhỏ nhất khi Mặt Trăng, Trái Đất và Mặt Trời ở vị trí vuông góc.</p>
+                <div class="true-false-options">
+                    <label class="radio-option"><input type="radio" name="tf3" value="D"> Đúng</label>
+                    <label class="radio-option"><input type="radio" name="tf3" value="S"> Sai</label>
+                </div>
+                <div class="fb"></div>
+            </div>
+
+            <div class="radio-group" data-ans="D">
+                <p>4. Ở vĩ độ cao của bán cầu Nam, dòng biển có hướng ổn định từ tây sang đông.</p>
+                <div class="true-false-options">
+                    <label class="radio-option"><input type="radio" name="tf4" value="D"> Đúng</label>
+                    <label class="radio-option"><input type="radio" name="tf4" value="S"> Sai</label>
+                </div>
+                <div class="fb"></div>
+            </div>
+        </div>
+
+        <!-- ==============================================
+             PHẦN 5: TÌNH HUỐNG
+             ============================================== -->
+        <div class="card">
+            <div class="section-title">PHẦN 5 – TÌNH HUỐNG (2 điểm)</div>
+            <p class="question-text"><strong>Tình huống:</strong> Vào ngày trăng tròn, người dân ven biển nhận thấy mực nước biển dâng cao bất thường, tràn qua đê chắn sóng.</p>
+            <p><strong>Yêu cầu:</strong> Dựa vào kiến thức đã học, em hãy giải thích hiện tượng trên và đề xuất 1 biện pháp an toàn.</p>
+            <textarea id="essayInput" placeholder="Nhập câu trả lời của em vào đây..."></textarea>
+            <div id="fb-p5"></div>
+        </div>
+
+        <!-- ==============================================
+             KẾT QUẢ & NÚT BẤM
+             ============================================== -->
+        <div class="result-box" id="resultBox">
+            <h3>KẾT QUẢ BÀI LÀM CỦA BẠN</h3>
+            <div class="score-display" id="scoreDisplay">0 / 10</div>
+            <p>Số ý đúng: <span id="correctCount">0</span>/16</p>
+            <p class="feedback-text" id="feedbackText">Hãy cố gắng nhé!</p>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn-submit" id="btnSubmit">CHẤM ĐIỂM</button>
+            <button class="btn-reset" id="btnReset">LÀM LẠI</button>
+        </div>
+
+    </div>
+
+    <!-- ==============================================
+         JAVASCRIPT XỬ LÝ LOGIC
+         ============================================== -->
+    <script>
+        // --- LOGIC PHẦN 1: KẾT HỢP KÉO THẢ & CLICK CHỌN (Tối ưu cho Mobile) ---
+        let selectedDragItem = null;
+        const dragPool = document.getElementById('dragPool');
+        const dragItems = document.querySelectorAll('.drag-item');
+        const dropZones = document.querySelectorAll('.drop-zone');
+
+        // Hàm hỗ trợ thêm item vào zone
+        function appendToZone(item, zone) {
+            // Nếu zone đã có item, trả item cũ về pool
+            if(zone.children.length > 0) {
+                dragPool.appendChild(zone.children[0]);
+            }
+            zone.appendChild(item);
+            item.classList.remove('selected');
+            selectedDragItem = null;
+        }
+
+        // Xử lý Click cho Mảnh ghép
+        dragItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.stopPropagation();
+                // Nếu đang nằm trong vùng thả, click để trả về pool
+                if(this.parentElement.classList.contains('drop-zone')) {
+                    dragPool.appendChild(this);
+                    return;
+                }
+                
+                // Toggle trạng thái chọn
+                if(selectedDragItem === this) {
+                    this.classList.remove('selected');
+                    selectedDragItem = null;
+                } else {
+                    dragItems.forEach(i => i.classList.remove('selected')); // Bỏ chọn các ô khác
+                    this.classList.add('selected');
+                    selectedDragItem = this;
+                }
+            });
+        });
+
+        // Xử lý Click cho Vùng thả
+        dropZones.forEach(zone => {
+            zone.addEventListener('click', function() {
+                if(selectedDragItem) {
+                    appendToZone(selectedDragItem, this);
+                }
+            });
+        });
+
+
+        // --- LOGIC NÚT CHẤM ĐIỂM ---
+        document.getElementById('btnSubmit').addEventListener('click', function() {
+            let totalScore = 0;
+            let totalCorrectParts = 0; // Đếm số ý đúng (tối đa 16 ý)
+
+            // Xóa các cảnh báo/phản hồi cũ
+            document.querySelectorAll('.answer-feedback').forEach(el => el.remove());
+            document.querySelectorAll('.text-correct, .text-wrong').forEach(el => {
+                el.classList.remove('text-correct', 'text-wrong');
+            });
+
+            // 1. CHẤM PHẦN 1: KÉO THẢ (4 ý x 0.5 = 2 điểm)
+            const p1Answers = { "zone1": "C", "zone2": "D", "zone3": "A", "zone4": "B" };
+            let p1HtmlFeedback = "";
+            dropZones.forEach(zone => {
+                let id = zone.id;
+                let targetAns = p1Answers[id];
+                let item = zone.children[0];
+                let label = zone.previousElementSibling;
+
+                if (item && item.getAttribute('data-id') === targetAns) {
+                    totalScore += 0.5;
+                    totalCorrectParts++;
+                    label.classList.add('text-correct');
+                } else {
+                    label.classList.add('text-wrong');
+                    let correctItemText = document.querySelector(`.drag-item[data-id="${targetAns}"]`).innerText;
+                    p1HtmlFeedback += `<div class="answer-feedback">Sai câu ${label.innerText}: Đáp án đúng là <b>${correctItemText}</b></div>`;
+                }
+            });
+            if(p1HtmlFeedback) document.getElementById('fb-p1').innerHTML = p1HtmlFeedback;
+
+
+            // 2. CHẤM PHẦN 2: NỐI / CHỌN DROPDOWN (4 ý x 0.5 = 2 điểm)
+            document.querySelectorAll('.match-row').forEach(row => {
+                let ans = row.getAttribute('data-ans');
+                let select = row.querySelector('select');
+                let label = row.querySelector('.drop-label');
+                
+                if(select.value === ans) {
+                    totalScore += 0.5;
+                    totalCorrectParts++;
+                    label.classList.add('text-correct');
+                } else {
+                    label.classList.add('text-wrong');
+                    let correctText = select.querySelector(`option[value="${ans}"]`).innerText;
+                    let fb = document.createElement('div');
+                    fb.className = 'answer-feedback';
+                    fb.innerHTML = `Đáp án đúng: <b>${correctText}</b>`;
+                    row.appendChild(fb);
+                }
+            });
+
+
+            // 3 & 4. CHẤM PHẦN TRẮC NGHIỆM VÀ ĐÚNG SAI (8 ý x 0.5 = 4 điểm)
+            document.querySelectorAll('.radio-group').forEach(group => {
+                let ans = group.getAttribute('data-ans');
+                let radios = group.querySelectorAll('input[type="radio"]');
+                let isCorrect = false;
+                let selectedVal = null;
+
+                radios.forEach(radio => {
+                    if(radio.checked) selectedVal = radio.value;
+                });
+
+                let pTag = group.querySelector('p'); // Tiêu đề câu hỏi
+
+                if(selectedVal === ans) {
+                    totalScore += 0.5;
+                    totalCorrectParts++;
+                    pTag.classList.add('text-correct');
+                } else {
+                    pTag.classList.add('text-wrong');
+                    let fb = group.querySelector('.fb');
+                    fb.innerHTML = `<div class="answer-feedback">Đáp án đúng là: <b>${ans}</b></div>`;
+                }
+            });
+
+
+            // 5. CHẤM PHẦN TÌNH HUỐNG (Tối đa 2 điểm)
+            let essayText = document.getElementById('essayInput').value.toLowerCase();
+            let p5Score = 0;
+            let p5Feedback = [];
+
+            // Chấm theo từ khóa
+            if(essayText.includes('thẳng hàng') || essayText.includes('lực hút') || essayText.includes('triều cường')) {
+                p5Score += 1;
+                p5Feedback.push("✔ Nêu được nguyên nhân (thẳng hàng / lực hút / triều cường).");
+            } else {
+                p5Feedback.push("❌ Thiếu giải thích nguyên nhân (Mặt trăng, Trái đất, Mặt trời thẳng hàng / Lực hút lớn nhất sinh ra triều cường).");
+            }
+
+            if(essayText.includes('cảnh báo') || essayText.includes('an toàn') || essayText.includes('sơ tán') || essayText.includes('gia cố')) {
+                p5Score += 1;
+                p5Feedback.push("✔ Có đề xuất giải pháp an toàn hợp lý.");
+            } else {
+                p5Feedback.push("❌ Thiếu đề xuất giải pháp (ví dụ: theo dõi cảnh báo, không ra biển, gia cố đê điều).");
+            }
+
+            totalScore += p5Score;
+            if(p5Score > 0) totalCorrectParts += (p5Score * 2); // Ước lượng số ý đúng cho hiển thị
+
+            document.getElementById('fb-p5').innerHTML = `<div class="answer-feedback" style="background:#fff3e0; border-left-color:var(--vang);">${p5Feedback.join('<br>')}</div>`;
+
+
+            // --- XỬ LÝ HIỂN THỊ KẾT QUẢ ---
+            // Cập nhật điểm & progress bar
+            document.getElementById('scoreDisplay').innerText = totalScore.toFixed(1) + " / 10";
+            document.getElementById('correctCount').innerText = totalCorrectParts > 16 ? 16 : totalCorrectParts;
+            document.getElementById('progressBar').style.width = (totalScore / 10 * 100) + '%';
+            document.getElementById('progressBar').style.backgroundColor = 'var(--vang)';
+
+            // Đánh giá nhận xét
+            let fbText = "";
+            let fbEl = document.getElementById('feedbackText');
+            if(totalScore > 9) {
+                fbText = "Xuất sắc 🌟";
+                fbEl.style.color = "var(--xanh-dam)";
+                triggerConfetti(); // Bắn pháo hoa
+            } else if(totalScore >= 8) {
+                fbText = "Tốt 👍";
+                fbEl.style.color = "var(--xanh-dam)";
+            } else if(totalScore >= 5) {
+                fbText = "Cần luyện thêm";
+                fbEl.style.color = "#FF9800";
+            } else {
+                fbText = "Xem lại bài nhé";
+                fbEl.style.color = "var(--hong-dam)";
+            }
+            fbEl.innerText = "Nhận xét: " + fbText;
+
+            // Cuộn xuống xem kết quả
+            let resultBox = document.getElementById('resultBox');
+            resultBox.style.display = 'block';
+            setTimeout(() => {
+                resultBox.scrollIntoView({ behavior: 'smooth', block: 'end' });
+            }, 100);
+        });
+
+
+        // --- LOGIC NÚT LÀM LẠI ---
+        document.getElementById('btnReset').addEventListener('click', function() {
+            // 1. Reset phần kéo thả
+            dropZones.forEach(zone => {
+                if(zone.children.length > 0) {
+                    let item = zone.children[0];
+                    item.classList.remove('selected');
+                    dragPool.appendChild(item);
+                }
+            });
+            selectedDragItem = null;
+
+            // 2. Reset dropdown
+            document.querySelectorAll('.p2-select').forEach(sel => sel.value = "");
+
+            // 3. Reset Radio buttons
+            document.querySelectorAll('input[type="radio"]').forEach(rad => rad.checked = false);
+
+            // 4. Reset Textarea
+            document.getElementById('essayInput').value = "";
+
+            // 4.1 Reset Thông tin học sinh
+            document.getElementById('studentName').value = "";
+            document.getElementById('studentClass').value = "";
+
+            // 5. Xóa màu sắc & phản hồi
+            document.querySelectorAll('.answer-feedback').forEach(el => el.remove());
+            document.querySelectorAll('.text-correct, .text-wrong').forEach(el => {
+                el.classList.remove('text-correct', 'text-wrong');
+            });
+            document.getElementById('fb-p1').innerHTML = "";
+            document.getElementById('fb-p5').innerHTML = "";
+
+            // 6. Ẩn kết quả
+            document.getElementById('resultBox').style.display = 'none';
+            document.getElementById('progressBar').style.width = '0%';
+            
+            // Cuộn lên đầu
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Clear canvas pháo hoa nếu đang chạy
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        });
+
+
+        // --- CODE TẠO PHÁO HOA (Không dùng thư viện ngoài) ---
+        function triggerConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particles = [];
+            const colors = ['#F4C542', '#0D3B66', '#C2185B', '#4CAF50', '#03A9F4'];
+
+            for (let i = 0; i < 150; i++) {
+                particles.push({
+                    x: canvas.width / 2,
+                    y: canvas.height / 2 + 100, // Bắn từ dưới lên giữa
+                    r: Math.random() * 6 + 2,
+                    dx: Math.random() * 10 - 5,
+                    dy: Math.random() * -15 - 5, // Lực đẩy lên
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    tilt: Math.random() * 10
+                });
+            }
+
+            let animationFrame;
+            function render() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let active = false;
+                
+                particles.forEach(p => {
+                    p.dy += 0.3; // Trọng lực
+                    p.x += p.dx;
+                    p.y += p.dy;
+                    p.tilt += 0.1;
+
+                    if (p.y < canvas.height) active = true;
+
+                    ctx.beginPath();
+                    ctx.lineWidth = p.r;
+                    ctx.strokeStyle = p.color;
+                    ctx.moveTo(p.x + p.tilt, p.y);
+                    ctx.lineTo(p.x, p.y + p.tilt);
+                    ctx.stroke();
+                });
+
+                if (active) {
+                    animationFrame = requestAnimationFrame(render);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    cancelAnimationFrame(animationFrame);
+                }
+            }
+            render();
+        }
+        
+        // Cập nhật canvas khi resize màn hình
+        window.addEventListener('resize', () => {
+            const canvas = document.getElementById('confetti-canvas');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+    </script>
+</body>
+</html>
